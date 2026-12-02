@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NingSegar — Segar dari Warung, Sampai ke Dapur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            brutal: '4px 4px 0px 0px #0f172a',
+            'brutal-lg': '6px 6px 0px 0px #0f172a',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #fafaf9;
+      color: #0f172a;
+    }
+    .brutal-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .brutal-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px 0px #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-300 selection:text-slate-900">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#fafaf9]/95 backdrop-blur border-b-2 border-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 bg-emerald-500 border-2 border-slate-900 rounded-lg flex items-center justify-center font-extrabold text-slate-950 shadow-[2px_2px_0px_0px_#0f172a]">
+          N
+        </span>
+        <div>
+          <span class="font-extrabold text-xl tracking-tight">NingSegar</span>
+          <span class="hidden sm:inline-block ml-1.5 text-xs font-mono bg-emerald-100 text-emerald-900 border border-slate-900 px-1.5 py-0.5 rounded">
+            by Warung Bu Ning
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <a href="#keunggulan" class="hover:text-emerald-700 transition">Keunggulan</a>
+        <a href="#katalog" class="hover:text-emerald-700 transition">Katalog Segar</a>
+        <a href="#cara-pesan" class="hover:text-emerald-700 transition">Cara Pesan</a>
+      </nav>
+
+      <button onclick="toggleCart()" class="brutal-btn relative flex items-center gap-2 bg-emerald-400 hover:bg-emerald-500 text-slate-950 font-bold text-sm px-4 py-2 rounded-lg border-2 border-slate-900 shadow-brutal">
+        <span>Keranjang</span>
+        <span id="cart-badge" class="font-mono text-xs bg-slate-900 text-white px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-20 md:pb-24">
+    <div class="grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-amber-200 border-2 border-slate-900 px-3 py-1 rounded-full text-xs font-mono font-bold shadow-[2px_2px_0px_0px_#0f172a]">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+          BUKA &bull; STOK PAGI TERSEDIA
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+          Segar dari Warung, <span class="bg-emerald-400 px-2 border-2 border-slate-900 rounded-md inline-block">Sampai ke Dapur.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-700 max-w-xl leading-relaxed">
+          Belanja sayur segar, beras pulen, telur, dan kebutuhan dapur harian dari <strong>Warung Bu Ning</strong> tanpa keluar rumah. Cek stok langsung dari HP dan diantar di bawah 30 menit.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#katalog" class="brutal-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl border-2 border-slate-900 shadow-brutal-lg text-base">
+            Belanja Sekarang &rarr;
+          </a>
+          <a href="#keunggulan" class="brutal-btn bg-white hover:bg-slate-100 text-slate-900 font-bold px-6 py-3.5 rounded-xl border-2 border-slate-900 shadow-brutal text-base">
+            Lihat Keunggulan
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 max-w-md font-mono">
+          <div class="bg-white border-2 border-slate-900 p-3 rounded-lg shadow-[3px_3px_0px_0px_#0f172a]">
+            <div class="text-lg font-bold text-emerald-700">&lt;30 Mnt</div>
+            <div class="text-xs text-slate-600">Antar Instan</div>
+          </div>
+          <div class="bg-white border-2 border-slate-900 p-3 rounded-lg shadow-[3px_3px_0px_0px_#0f172a]">
+            <div class="text-lg font-bold text-emerald-700">100%</div>
+            <div class="text-xs text-slate-600">Stok Real-Time</div>
+          </div>
+          <div class="bg-white border-2 border-slate-900 p-3 rounded-lg shadow-[3px_3px_0px_0px_#0f172a]">
+            <div class="text-lg font-bold text-emerald-700">QRIS/COD</div>
+            <div class="text-xs text-slate-600">Bayar Mudah</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Card Preview -->
+      <div class="md:col-span-5">
+        <div class="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-brutal-lg space-y-5">
+          <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider bg-slate-900 text-white px-2.5 py-1 rounded">
+              Live Stock Warung
+            </span>
+            <span class="font-mono text-xs text-emerald-700 font-bold">Update: Baru saja</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-emerald-50 border-2 border-slate-900 rounded-xl">
+              <div>
+                <p class="font-bold text-sm">Telur Ayam Negeri (1 Kg)</p>
+                <p class="font-mono text-xs text-slate-600">Sisa: 18 Kg</p>
+              </div>
+              <span class="font-mono font-bold text-sm bg-white border border-slate-900 px-2.5 py-1 rounded">Rp 27.000</span>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-amber-50 border-2 border-slate-900 rounded-xl">
+              <div>
+                <p class="font-bold text-sm">Beras Mentik Wangi (5 Kg)</p>
+                <p class="font-mono text-xs text-slate-600">Sisa: 9 Karung</p>
+              </div>
+              <span class="font-mono font-bold text-sm bg-white border border-slate-900 px-2.5 py-1 rounded">Rp 72.000</span>
+            </div>
+
+            <div class="flex items-center justify-between p-3 bg-lime-50 border-2 border-slate-900 rounded-xl">
+              <div>
+                <p class="font-bold text-sm">Paket Sayur Sop Segar</p>
+                <p class="font-mono text-xs text-slate-600">Sisa: 12 Bungkus</p>
+              </div>
+              <span class="font-mono font-bold text-sm bg-white border border-slate-900 px-2.5 py-1 rounded">Rp 8.000</span>
+            </div>
+          </div>
+
+          <div class="pt-1 text-xs font-mono text-slate-500 flex items-center justify-between">
+            <span>Radius antar: 3 Km</span>
+            <span>Ongkir mulai Rp 2.000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keunggulan Section -->
+  <section id="keunggulan" class="bg-emerald-500 border-y-2 border-slate-900 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-10">
+        <span class="font-mono text-xs font-bold uppercase bg-white border-2 border-slate-900 px-3 py-1 rounded-full">
+          Kenapa NingSegar?
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-3 text-slate-950">
+          Belanja Warung Rasa Aplikasi Modern
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white border-2 border-slate-900 rounded-xl p-5 shadow-brutal">
+          <div class="w-10 h-10 bg-amber-300 border-2 border-slate-900 rounded-lg flex items-center justify-center font-mono font-bold mb-4">01</div>
+          <h3 class="font-extrabold text-lg mb-2">Pesan dari Rumah</h3>
+          <p class="text-sm text-slate-700">Cukup pilih bahan masakan lewat HP tanpa repot antre atau kepanasan ke warung.</p>
+        </div>
+
+        <div class="bg-white border-2 border-slate-900 rounded-xl p-5 shadow-brutal">
+          <div class="w-10 h-10 bg-emerald-300 border-2 border-slate-900 rounded-lg flex items-center justify-center font-mono font-bold mb-4">02</div>
+          <h3 class="font-extrabold text-lg mb-2">Stok Real-Time</h3>
+          <p class="text-sm text-slate-700">Tidak ada lagi drama barang habis saat sudah sampai. Jumlah stok terpantau langsung.</p>
+        </div>
+
+        <div class="bg-white border-2 border-slate-900 rounded-xl p-5 shadow-brutal">
+          <div class="w-10 h-10 bg-sky-300 border-2 border-slate-900 rounded-lg flex items-center justify-center font-mono font-bold mb-4">03</div>
+          <h3 class="font-extrabold text-lg mb-2">Antar &lt; 30 Menit</h3>
+          <p class="text-sm text-slate-700">Pesanan langsung disiapkan oleh Bu Ning dan diantar cepat ke depan pintu rumah Anda.</p>
+        </div>
+
+        <div class="bg-white border-2 border-slate-900 rounded-xl p-5 shadow-brutal">
+          <div class="w-10 h-10 bg-rose-300 border-2 border-slate-900 rounded-lg flex items-center justify-center font-mono font-bold mb-4">04</div>
+          <h3 class="font-extrabold text-lg mb-2">QRIS atau COD</h3>
+          <p class="text-sm text-slate-700">Bebas pilih bayar non-tunai lewat scan QRIS/transfer atau bayar tunai saat barang tiba.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog Produk Interaktif -->
+  <section id="katalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase bg-emerald-200 border-2 border-slate-900 px-3 py-1 rounded-full">
+          Katalog Harian
+        </span>
+        <h2 class="text-3xl font-extrabold mt-3">Pilih Kebutuhan Dapur Hari Ini</h2>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap gap-2" id="filter-container">
+        <button onclick="filterProducts('semua')" data-cat="semua" class="filter-btn bg-slate-900 text-white font-bold text-xs px-4 py-2 rounded-lg border-2 border-slate-900">Semua</button>
+        <button onclick="filterProducts('sayur')" data-cat="sayur" class="filter-btn bg-white text-slate-900 font-bold text-xs px-4 py-2 rounded-lg border-2 border-slate-900 hover:bg-emerald-100">Sayuran</button>
+        <button onclick="filterProducts('sembako')" data-cat="sembako" class="filter-btn bg-white text-slate-900 font-bold text-xs px-4 py-2 rounded-lg border-2 border-slate-900 hover:bg-emerald-100">Beras &amp; Telur</button>
+        <button onclick="filterProducts('bumbu')" data-cat="bumbu" class="filter-btn bg-white text-slate-900 font-bold text-xs px-4 py-2 rounded-lg border-2 border-slate-900 hover:bg-emerald-100">Bumbu Dapur</button>
+      </div>
+    </div>
+
+    <!-- Grid Produk -->
+    <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Diisi otomatis via JavaScript -->
+    </div>
+  </section>
+
+  <!-- Cara Pesan -->
+  <section id="cara-pesan" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+    <div class="bg-slate-900 text-white border-2 border-slate-900 rounded-2xl p-8 sm:p-10 shadow-brutal-lg">
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-6">3 Langkah Mudah Belanja di NingSegar</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="border border-slate-700 rounded-xl p-5 bg-slate-800/60">
+          <span class="font-mono text-emerald-400 font-bold text-sm">LANGKAH 1</span>
+          <h3 class="font-bold text-lg mt-1">Pilih Barang di Katalog</h3>
+          <p class="text-sm text-slate-300 mt-2">Masukkan sayur, beras, atau telur sesuai stok yang tersedia ke dalam keranjang.</p>
+        </div>
+        <div class="border border-slate-700 rounded-xl p-5 bg-slate-800/60">
+          <span class="font-mono text-emerald-400 font-bold text-sm">LANGKAH 2</span>
+          <h3 class="font-bold text-lg mt-1">Konfirmasi &amp; Pilih Bayar</h3>
+          <p class="text-sm text-slate-300 mt-2">Isi alamat rumah Anda dan pilih metode pembayaran QRIS atau bayar di tempat (COD).</p>
+        </div>
+        <div class="border border-slate-700 rounded-xl p-5 bg-slate-800/60">
+          <span class="font-mono text-emerald-400 font-bold text-sm">LANGKAH 3</span>
+          <h3 class="font-bold text-lg mt-1">Pesanan Tiba di Dapur</h3>
+          <p class="text-sm text-slate-300 mt-2">Kurir lokal Warung Bu Ning mengantar pesanan segar Anda dalam waktu &lt; 30 menit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t-2 border-slate-900 bg-white py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>
+        <span class="font-extrabold">NingSegar</span> &mdash; Transformasi Digital <strong>Warung Bu Ning</strong>.
+      </div>
+      <div class="font-mono text-xs text-slate-600">
+        Jam Operasional: 05.30 &ndash; 20.00 WIB
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Keranjang Belanja -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#fafaf9] border-l-2 border-slate-900 p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b-2 border-slate-900 pb-4">
+          <h3 class="font-extrabold text-xl">Keranjang Belanja</h3>
+          <button onclick="toggleCart()" class="font-mono text-sm font-bold px-3 py-1 border-2 border-slate-900 rounded-lg bg-white hover:bg-slate-100">Tutup [X]</button>
+        </div>
+
+        <div id="cart-items" class="mt-4 space-y-3 max-h-[55vh] overflow-y-auto pr-1">
+          <!-- Item keranjang -->
+        </div>
+      </div>
+
+      <div class="border-t-2 border-slate-900 pt-4 space-y-4">
+        <div class="flex items-center justify-between font-bold text-lg">
+          <span>Total Belanja</span>
+          <span id="cart-total" class="font-mono text-emerald-700">Rp 0</span>
+        </div>
+
+        <select id="payment-method" class="w-full border-2 border-slate-900 rounded-lg px-3 py-2.5 text-sm font-semibold bg-white">
+          <option value="COD (Bayar di Tempat)">Metode Bayar: COD (Bayar di Tempat)</option>
+          <option value="QRIS Instan">Metode Bayar: QRIS Instan</option>
+        </select>
+
+        <button onclick="checkoutOrder()" class="brutal-btn w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3 rounded-xl border-2 border-slate-900 shadow-brutal">
+          Pesan Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white font-mono text-xs px-4 py-3 rounded-xl border-2 border-emerald-400 shadow-brutal">
+    Berhasil ditambahkan ke keranjang!
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: 'Telur Ayam Negeri (1 Kg)', category: 'sembako', price: 27000, stock: 18, unit: 'Kg', tag: 'Terlaris' },
+      { id: 2, name: 'Beras Pulen Lokal (5 Kg)', category: 'sembako', price: 72000, stock: 9, unit: 'Karung', tag: 'Stok Terbatas' },
+      { id: 3, name: 'Bayam Hijau Segar', category: 'sayur', price: 3500, stock: 24, unit: 'Ikat', tag: 'Panen Pagi' },
+      { id: 4, name: 'Kangkung Cabut Segar', category: 'sayur', price: 3000, stock: 20, unit: 'Ikat', tag: 'Panen Pagi' },
+      { id: 5, name: 'Paket Sayur Sop Lengkap', category: 'sayur', price: 8000, stock: 12, unit: 'Bungkus', tag: 'Praktis' },
+      { id: 6, name: 'Cabai Rawit Merah (250g)', category: 'bumbu', price: 14000, stock: 15, unit: 'Pack', tag: 'Segar' },
+      { id: 7, name: 'Bawang Merah Brebes (250g)', category: 'bumbu', price: 11000, stock: 16, unit: 'Pack', tag: 'Pilihan' },
+      { id: 8, name: 'Minyak Goreng Kita (1 Liter)', category: 'sembako', price: 16500, stock: 14, unit: 'Pouch', tag: 'Hemat' },
+      { id: 9, name: 'Tempe Daun Pisang (2 Papan)', category: 'sayur', price: 6000, stock: 19, unit: 'Paket', tag: 'Lokal' },
+    ];
+
+    let cart = [];
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function renderProducts(category = 'semua') {
+      const grid = document.getElementById('product-grid');
+      const filtered = category === 'semua' ? products : products.filter(p => p.category === category);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white border-2 border-slate-900 rounded-xl p-5 shadow-brutal flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-bold bg-emerald-100 text-emerald-900 border border-slate-900 px-2.5 py-0.5 rounded">
+                ${item.tag}
+              </span>
+              <span class="font-mono text-xs text-slate-600">Stok: <strong>${item.stock}</strong> ${item.unit}</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-900">${item.name}</h3>
+            <p class="font-mono font-bold text-xl text-emerald-700 mt-2">${formatRupiah(item.price)}</p>
+          </div>
+
+          <button onclick="addToCart(${item.id})" class="brutal-btn mt-5 w-full bg-amber-300 hover:bg-amber-400 text-slate-950 font-bold text-sm py-2.5 rounded-lg border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a]">
+            + Tambah ke Keranjang
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.classList.remove('bg-white', 'text-slate-900');
+          btn.classList.add('bg-slate-900', 'text-white');
+        } else {
+          btn.classList.remove('bg-slate-900', 'text-white');
+          btn.classList.add('bg-white', 'text-slate-900');
+        }
+      });
+      renderProducts(category);
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+
+      if (existing) {
+        if (existing.qty < product.stock) {
+          existing.qty += 1;
+        } else {
+          showToast('Stok maksimal tercapai!');
+          return;
+        }
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`+1 ${product.name} masuk keranjang`);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = formatRupiah(totalPrice);
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500 text-center py-10 font-mono">Keranjang masih kosong. Yuk pilih sayur atau sembako dulu!</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between bg-white border-2 border-slate-900 p-3 rounded-xl">
+          <div>
+            <p class="font-bold text-sm">${item.name}</p>
+            <p class="font-mono text-xs text-emerald-700 font-bold">${formatRupiah(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-2 font-mono">
+            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 border-2 border-slate-900 rounded bg-slate-100 font-bold">-</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 border-2 border-slate-900 rounded bg-emerald-300 font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      const modal = document.getElementById('cart-modal');
+      modal.classList.toggle('hidden');
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        showToast('Pilih produk terlebih dahulu!');
+        return;
+      }
+      const method = document.getElementById('payment-method').value;
+      const total = document.getElementById('cart-total').textContent;
+      alert(`Simulasi Pesanan Berhasil!\n\nTotal: ${total}\nPembayaran: ${method}\n\nPesanan sedang disiapkan oleh Warung Bu Ning dan akan diantar < 30 menit.`);
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    // Init
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
